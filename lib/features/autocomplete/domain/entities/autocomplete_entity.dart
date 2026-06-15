@@ -1,5 +1,5 @@
 class AutocompleteEntity {
-  final String suggestion;
+  final List<String> suggestions;
 
-  const AutocompleteEntity({required this.suggestion});
+  const AutocompleteEntity({required this.suggestions});
 }

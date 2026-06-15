@@ -6,7 +6,7 @@ class GetAutocompleteUsecase {
 
   GetAutocompleteUsecase(this.repository);
 
-  Future<AutocompleteEntity> call(String text) {
-    return repository.getSuggestion(text);
+  Future<AutocompleteEntity> call(String text, List<String> history) {
+    return repository.getSuggestion(text, history);
   }
 }

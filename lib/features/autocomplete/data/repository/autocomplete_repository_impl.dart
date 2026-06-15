@@ -8,9 +8,19 @@ class AutocompleteRepositoryImpl implements AutocompleteRepository {
   AutocompleteRepositoryImpl(this.datasource);
 
   @override
-  Future<AutocompleteEntity> getSuggestion(String text) async {
-    final response = await datasource.getSuggestion(text);
+  Future<AutocompleteEntity> getSuggestion(String text, List<String> history) async {
+    final response = await datasource.getSuggestion(text, history);
 
-    return AutocompleteEntity(suggestion: response.suggestion);
+    return AutocompleteEntity(suggestions: response.suggestions);
+  }
+
+  @override
+  Stream<String> getSuggestionStream(String text) {
+    return datasource.getSuggestionStream(text);
+  }
+
+  @override
+  Future<String> correctAndComplete(String text) {
+    return datasource.correctAndComplete(text);
   }
 }
